@@ -1,0 +1,208 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Birthday queennn</title>
+
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial;
+        text-align: center;
+        color: white;
+        height: 100vh;
+        background: linear-gradient(-45deg, #ff4e8a, #7a5cff, #00c9ff, #ffcc70);
+        background-size: 400% 400%;
+        animation: gradient 12s ease infinite;
+      }
+
+      @keyframes gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      h1 {
+        margin-top: 120px;
+        font-size: 65px;
+        text-shadow: 0 0 20px white;
+      }
+
+      button {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 30px;
+        background: white;
+        color: #ff4e8a;
+        cursor: pointer;
+        margin-top: 30px;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+      }
+
+      #message {
+        font-size: 28px;
+        width: 70%;
+        margin: auto;
+        margin-top: 30px;
+        min-height: 60px;
+      }
+
+      /* Balloons */
+
+      .balloon {
+        position: absolute;
+        bottom: -120px;
+        width: 60px;
+        height: 80px;
+        border-radius: 50%;
+        animation: rise linear infinite;
+      }
+
+      .balloon:after {
+        content: "";
+        position: absolute;
+        width: 2px;
+        height: 80px;
+        background: white;
+        left: 50%;
+        top: 80px;
+      }
+
+      @keyframes rise {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-130vh);
+        }
+      }
+
+      /* Confetti */
+
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        animation: fall linear infinite;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+        }
+        100% {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+
+      /* Fireworks */
+
+      .firework {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: explode 1s ease-out forwards;
+      }
+
+      @keyframes explode {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(18);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Happy birthday my loveee!💕</h1>
+
+    <button onclick="startSurprise()">A birthday message for my queen</button>
+
+    <div id="message"></div>
+
+    <script>
+      /* Typing message */
+
+      const text =
+        "Happy birthday my queen! I love you sooo much, you have no idea. I know that we’re going to remain friends forever cause I can’t imagine a period in my life that I don’t get to call you my friend. I cried doing this but I couldn’t let you know about it. I didn’t cry because of the stress but because of how much love I have for youu. I pray that you grow in God my queen. Till the wheels fall off my darling🥹💕";
+
+      let i = 0;
+
+      function typeWriter() {
+        if (i < text.length) {
+          document.getElementById("message").innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typeWriter, 40);
+        }
+      }
+
+      function startSurprise() {
+        typeWriter();
+        startFireworks();
+      }
+
+      /* Balloons */
+
+      for (let i = 0; i < 25; i++) {
+        let balloon = document.createElement("div");
+        balloon.className = "balloon";
+
+        balloon.style.left = Math.random() * 100 + "%";
+        balloon.style.background = `hsl(${Math.random() * 360},70%,60%)`;
+        balloon.style.animationDuration = 6 + Math.random() * 6 + "s";
+
+        document.body.appendChild(balloon);
+      }
+
+      /* Confetti */
+
+      for (let i = 0; i < 80; i++) {
+        let confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * 100 + "%";
+        confetti.style.background = `hsl(${Math.random() * 360},100%,50%)`;
+        confetti.style.animationDuration = 3 + Math.random() * 3 + "s";
+
+        document.body.appendChild(confetti);
+      }
+
+      /* Fireworks */
+
+      function startFireworks() {
+        setInterval(() => {
+          let firework = document.createElement("div");
+
+          firework.className = "firework";
+
+          firework.style.left = Math.random() * 100 + "%";
+          firework.style.top = Math.random() * 60 + "%";
+          firework.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+
+          document.body.appendChild(firework);
+
+          setTimeout(() => {
+            firework.remove();
+          }, 1000);
+        }, 350);
+      }
+    </script>
+  </body>
+</html>
